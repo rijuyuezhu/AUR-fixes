@@ -23,12 +23,12 @@ export GIT_LFS_SKIP_SMUDGE=1
 
 pkgname=niri-git-local
 pkgver=${_tag}
-pkgrel=2
+pkgrel=3
 pkgdesc="Scrollable-tiling Wayland compositor"
 arch=(x86_64 aarch64)
 url="https://github.com/niri-wm/${_srcname}"
 license=(GPL-3.0-or-later)
-depends=(cairo glib2 libdisplay-info libinput libpipewire libxkbcommon mesa pango pixman seatd)
+depends=(cairo glib2 libdisplay-info.so libinput libpipewire libxkbcommon mesa pango pixman seatd)
 makedepends=(clang rust git)
 [[ -n "${_sccache}" ]] && makedepends+=(sccache)
 optdepends=('fuzzel: application launcher similar to rofi drun mode'
@@ -46,10 +46,12 @@ conflicts=("${_srcname}-bin" "${_srcname}" "${_srcname}-git")
 options=(!debug !lto !strip)
 source=("${_srcname}::git+$url.git#tag=v${_tag}"
         "${_patchname}::${_patchurl}"
-        'niri-26.04-virtual-output-minimal.patch')
+        'niri-26.04-virtual-output-minimal.patch'
+        'switch_to_libdisplay-info-rs_0.4.0_fork.patch')
 b2sums=('SKIP'
         'SKIP'
-        '25dbb198dff9b943407f2cb4d4cc1c2ce257d164dd39f4fdabae76d53381f7b4545968af72775de58126f13fe8457fc5b6d0e26490071a3200354ddadfc68a2e')
+        '25dbb198dff9b943407f2cb4d4cc1c2ce257d164dd39f4fdabae76d53381f7b4545968af72775de58126f13fe8457fc5b6d0e26490071a3200354ddadfc68a2e'
+        '5cbd77f353b91d77a568506a8a3018a0726e14e5be10948ca062d602a28f6dbc544081b5c11596e0ee93e8fdd0cf174e8cb1099b5624ff1fa0baa2ddf3e66f24')
 
 prepare() {
   cd "${_srcname}"
@@ -60,6 +62,11 @@ prepare() {
 
   if ! git apply --reverse --check "${srcdir}/niri-26.04-virtual-output-minimal.patch" >/dev/null 2>&1; then
     git apply "${srcdir}/niri-26.04-virtual-output-minimal.patch"
+  fi
+
+  # Arch packaging compatibility patch for libdisplay-info 0.4 ABI.
+  if ! git apply --reverse --check "${srcdir}/switch_to_libdisplay-info-rs_0.4.0_fork.patch" >/dev/null 2>&1; then
+    git apply "${srcdir}/switch_to_libdisplay-info-rs_0.4.0_fork.patch"
   fi
 
   # Tuning cargo

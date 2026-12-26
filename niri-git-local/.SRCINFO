@@ -1,7 +1,7 @@
 pkgbase = niri-git-local
 	pkgdesc = Scrollable-tiling Wayland compositor
 	pkgver = 26.04
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/niri-wm/niri
 	arch = x86_64
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = niri-git-local
 	makedepends = git
 	depends = cairo
 	depends = glib2
-	depends = libdisplay-info
+	depends = libdisplay-info.so
 	depends = libinput
 	depends = libpipewire
 	depends = libxkbcommon
@@ -39,8 +39,10 @@ pkgbase = niri-git-local
 	source = niri::git+https://github.com/niri-wm/niri.git#tag=v26.04
 	source = tag_support-shm-sharing_4.patch::https://github.com/wrvsrx/niri/compare/tag_support-shm-sharing_4~19..tag_support-shm-sharing_4.patch
 	source = niri-26.04-virtual-output-minimal.patch
+	source = switch_to_libdisplay-info-rs_0.4.0_fork.patch
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = 25dbb198dff9b943407f2cb4d4cc1c2ce257d164dd39f4fdabae76d53381f7b4545968af72775de58126f13fe8457fc5b6d0e26490071a3200354ddadfc68a2e
+	b2sums = 5cbd77f353b91d77a568506a8a3018a0726e14e5be10948ca062d602a28f6dbc544081b5c11596e0ee93e8fdd0cf174e8cb1099b5624ff1fa0baa2ddf3e66f24
 
 pkgname = niri-git-local
